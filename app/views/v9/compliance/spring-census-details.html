@@ -95,6 +95,18 @@ block beforeContent %}
       is exported from each school’s management information system (MIS) and submitted to the Department for
       Education through an online tool called COLLECT.
     </p>
+    <div class="govuk-inset-text govuk-!-margin-top-0">
+      <h3 class="govuk-heading-s govuk-!-margin-bottom-2">What's changed</h3>
+      There are some changes to the school census for the 2026 to 2027 academic year, including new data items
+      and updates to existing ones.
+      <a
+        href="https://www.gov.uk/guidance/complete-the-school-census/changes-for-2026-to-2027"
+        class="govuk-link govuk-link--no-visited-state"
+        rel="noreferrer noopener"
+        target="_blank"
+        >See the changes to the school census for 2026 to 2027 (opens in a new tab)</a
+      >.
+    </div>
     {% if data['overView'] == 'true' %} {% if data['userType'] == 'multiAcademyTrust' and data['trustSchools']
     == 'none' %} {% include "./includes/schools-overview-inset.html" %} {% else %}
     <table class="govuk-table" aria-labelledby="plannerTable" data-module="moj-sortable-table">
