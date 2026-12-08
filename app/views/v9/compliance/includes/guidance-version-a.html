@@ -248,8 +248,7 @@
     </li>
   </ol>
 </div>
-{% if data['overView'] != 'true' %} {% if pageName != "B Spring school census 2027" %} {% if censusType !=
-"summer" %}
+{% if data['overView'] != 'true' %} {% if not activityPageLayout2 %} {% if censusType != "summer" %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
@@ -545,7 +544,7 @@
   </ol>
 </div>
 
-{% if data['overView'] != 'true' %} {% if pageName != "B Spring school census 2027" %}
+{% if data['overView'] != 'true' %} {% if not activityPageLayout2 %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
