@@ -248,13 +248,14 @@
     </li>
   </ol>
 </div>
-{% if data['overView'] != 'true' %} {% if censusType != "summer" %}
+{% if data['overView'] != 'true' %} {% if pageName != "B Spring school census 2027" %} {% if censusType !=
+"summer" %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
   </div>
 </form>
-{% endif %} {% endif %} {% elseif censusType == "workforce" %}
+{% endif %} {% endif %} {% endif %} {% elseif censusType == "workforce" %}
 <div
   data-module="appstepnav"
   id="step-by-step-navigation"
@@ -544,10 +545,10 @@
   </ol>
 </div>
 
-{% if data['overView'] != 'true' %}
+{% if data['overView'] != 'true' %} {% if pageName != "B Spring school census 2027" %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
   </div>
 </form>
-{% endif %} {% endif %}
+{% endif %} {% endif %} {% endif %}

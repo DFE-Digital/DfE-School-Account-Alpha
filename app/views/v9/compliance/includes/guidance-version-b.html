@@ -1,11 +1,11 @@
 {% if censusType == "autumn" or censusType == "spring" or censusType == "summer" %} {% if data['overView'] !=
-'true' %} {% if censusType != "summer" %}
+'true' %} {% if censusType != "summer" %} {% if pageName != "B Spring school census 2027" %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
   </div>
 </form>
-{% endif %} {% endif %}
+{% endif %} {% endif %} {% endif %}
 <h2 class="govuk-heading-m">Guidance</h2>
 <p class="govuk-body">The following links open in a new tab.</p>
 <ul class="govuk-task-list">
