@@ -20,11 +20,16 @@ block beforeContent %}
       <strong class="govuk-tag govuk-tag--orange status-tag govuk-tag--wide">4 errors</strong>
       <strong class="govuk-tag govuk-tag--orange status-tag govuk-tag--wide">10 queries</strong>
     </p>
+    <p class="govuk-body">You have submitted your data. Your local authority or DfE will now check it.</p>
     {% elseif data['censusStatus'] == 'Approved' %}
     <p class="govuk-body">
       <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">Approved</strong>
       <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">0 errors</strong>
       <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">0 queries</strong>
+    </p>
+    <p class="govuk-body">
+      Your data has been approved and is waiting for DfE to authorise it. DfE will contact you if you need to
+      do anything else.
     </p>
     {% elseif data['censusStatus'] == 'Authorised' %}
     <p class="govuk-body">
@@ -32,16 +37,24 @@ block beforeContent %}
       <strong class="govuk-tag govuk-tag--green status-tag govuk-tag--wide">0 errors</strong>
       <strong class="govuk-tag govuk-tag--green status-tag govuk-tag--wide">0 queries</strong>
     </p>
+    <p class="govuk-body">
+      DfE has accepted your data. You do not need to do anything else unless DfE contacts you.
+    </p>
     {% elseif data['censusStatus'] == 'Loaded_and_Validated' %}
     <p class="govuk-body">
       <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">Loaded_and_Validated</strong>
       <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">4 errors</strong>
       <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">10 queries</strong>
     </p>
+    <p class="govuk-body">
+      Your data has been uploaded to COLLECT and automatically checked. You need to resolve any errors or
+      queries then submit your return.
+    </p>
     {% else %}
     <strong class="govuk-tag govuk-tag--grey status-tag govuk-!-margin-bottom-2 govuk-tag--wide">
       No_Data
     </strong>
+    <p class="govuk-body">Nothing has been uploaded to COLLECT yet. You need to upload your data.</p>
     {% endif %} {% endif %}
     <p class="govuk-body">Statuses are updated overnight. You will be emailed when the status changes.</p>
 
@@ -173,4 +186,5 @@ block beforeContent %}
     {% endif %} {% include "./../includes/help-from-service.html" %}
   </div>
 </div>
+
 {% endblock %} {% block footer %} {% include "./../includes/footer.html" %} {% endblock %}
