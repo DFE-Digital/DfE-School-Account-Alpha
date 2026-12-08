@@ -50,7 +50,9 @@ block beforeContent %} {% endblock %} {% block content %}
   <div class="govuk-grid-column-three-quarters">
     <span class="govuk-caption-xl">Complete your census return</span>
     <h1 class="govuk-heading-l census-title">Spring school census 2027</h1>
+    {% if data['userType'] != 'multiAcademyTrust' %}
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
+    {% endif %}
     <section id="current-status" aria-labelledby="current-status-heading">
       {% if data['userType'] == 'multiAcademyTrust' %}
       <h2 class="govuk-heading-m" id="current-status-heading">About statuses</h2>
