@@ -97,7 +97,7 @@
             "spring" %} {{ "2026-12-24" | govukDate }} {% elseif censusType == "summer" %} {{ "2027-04-22" |
             govukDate }} {% endif %}
           </strong>
-          <span class="js-step-title">Test your data before you submit it</span>
+          <span class="js-step-title">Test your data and check for errors before you submit</span>
         </h2>
       </div>
       <div class="app-step-nav__panel js-panel" id="autumn-school-census-panel-3">
@@ -113,7 +113,7 @@
         </p>
         <p class="app-step-nav__paragraph">
           <a href="#autumn-school-census-step-5" class="govuk-link">
-            See step 5 for guidance on resolving errors and queries </a
+            See step 5 for guidance on resolving errors and queries</a
           >.
         </p>
       </div>
@@ -158,10 +158,10 @@
           </span>
           <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">
             Available {% if censusType == "autumn" %} {{ "2026-10-01" | govukDate }} {% elseif censusType ==
-            "spring" %} {{ "2027-01-27" | govukDate }} {% elseif censusType == "summer" %} {{ "2027-05-20" |
+            "spring" %} {{ "2027-01-21" | govukDate }} {% elseif censusType == "summer" %} {{ "2027-05-20" |
             govukDate }} {% endif %}
           </strong>
-          <span class="js-step-title">Submit your return</span>
+          <span class="js-step-title">Resolve errors and queries, then submit your return</span>
         </h2>
       </div>
       <div class="app-step-nav__panel js-panel" id="autumn-school-census-panel-5">
@@ -248,13 +248,13 @@
     </li>
   </ol>
 </div>
-{% if data['overView'] != 'true' %} {% if censusType != "summer" %}
+{% if data['overView'] != 'true' %} {% if not activityPageLayout2 %} {% if censusType != "summer" %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
   </div>
 </form>
-{% endif %} {% endif %} {% elseif censusType == "workforce" %}
+{% endif %} {% endif %} {% endif %} {% elseif censusType == "workforce" %}
 <div
   data-module="appstepnav"
   id="step-by-step-navigation"
@@ -544,10 +544,10 @@
   </ol>
 </div>
 
-{% if data['overView'] != 'true' %}
+{% if data['overView'] != 'true' %} {% if not activityPageLayout2 %}
 <form action="census-details" method="post">
   <div class="govuk-button-group">
     <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
   </div>
 </form>
-{% endif %} {% endif %}
+{% endif %} {% endif %} {% endif %}

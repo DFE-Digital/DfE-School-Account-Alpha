@@ -1,0 +1,360 @@
+{% extends "layouts/main.html" %} {% set pageName = "Spring school census 2027" %} {% set activityPageLayout2
+= true %} {% set censusType = "spring" %} {% block pageScripts %} {% if data['guidanceVersion'] != 'B' %}
+<script type="text/javascript">
+  var $element = document.querySelector('#step-by-step-navigation')
+  var stepByStepNavigation = new GOVUK.Modules.AppStepNav($element).init()
+</script>
+{% endif %} {% endblock %} {% block header %} {% include ".././includes/header.html" %} {% endblock %} {%
+block beforeContent %} {% endblock %} {% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-quarter vertical-nav">
+    <nav class="dfe-vertical-nav govuk-!-margin-top-2" aria-label="Page navigation">
+      <a href="../homepage.html" class="govuk-back-link govuk-!-margin-top-0 govuk-!-margin-bottom-9">Back</a>
+      <ul class="dfe-vertical-nav__section">
+        <li class="dfe-vertical-nav__section-item dfe-vertical-nav__section-item--current">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#current-status">
+            {% if data['userType'] == 'multiAcademyTrust' %} About statuses {% else %} Current status {% endif
+            %}
+          </a>
+        </li>
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#important-dates">
+            Important dates
+          </a>
+        </li>
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#overview">
+            Overview
+          </a>
+        </li>
+        {% if data['userType'] == 'multiAcademyTrust' %}
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#trust-overview">
+            Schools in your trust
+          </a>
+        </li>
+        {% endif %}
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#guidance">
+            {% if data['guidanceVersion'] == 'A' %} Step by step {% else %} Guidance {% endif %}
+          </a>
+        </li>
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#get-help">
+            Get help
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <div class="govuk-grid-column-three-quarters">
+    <span class="govuk-caption-xl">Complete your census return</span>
+    <h1 class="govuk-heading-l census-title">Spring school census 2027</h1>
+    {% if data['userType'] != 'multiAcademyTrust' %}
+    <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
+    {% endif %}
+    <section id="current-status" aria-labelledby="current-status-heading">
+      {% if data['userType'] == 'multiAcademyTrust' %}
+      <h2 class="govuk-heading-m" id="current-status-heading">About statuses</h2>
+      <p class="govuk-body">Statuses are updated overnight.</p>
+      {% else %}
+      <h2 class="govuk-heading-m" id="current-status-heading">Current status</h2>
+      {% if data['overView'] != 'true' %} {% if data['censusStatus'] == 'Submitted' %}
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--orange status-tag govuk-tag--wide">Submitted</strong>
+        <strong class="govuk-tag govuk-tag--orange status-tag govuk-tag--wide">4 errors</strong>
+        <strong class="govuk-tag govuk-tag--orange status-tag govuk-tag--wide">10 queries</strong>
+      </p>
+      <p class="govuk-body">You have submitted your data. Your local authority or DfE will now check it.</p>
+      {% elseif data['censusStatus'] == 'Approved' %}
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">Approved</strong>
+        <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">0 errors</strong>
+        <strong class="govuk-tag govuk-tag--yellow status-tag govuk-tag--wide">0 queries</strong>
+      </p>
+      <p class="govuk-body">
+        Your data has been approved and is waiting for DfE to authorise it. DfE will contact you if you need
+        to do anything else.
+      </p>
+      {% elseif data['censusStatus'] == 'Authorised' %}
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--green status-tag govuk-tag--wide">Authorised</strong>
+        <strong class="govuk-tag govuk-tag--green status-tag govuk-tag--wide">0 errors</strong>
+        <strong class="govuk-tag govuk-tag--green status-tag govuk-tag--wide">0 queries</strong>
+      </p>
+      <p class="govuk-body">
+        DfE has accepted your data. You do not need to do anything else unless DfE contacts you.
+      </p>
+      {% elseif data['censusStatus'] == 'Loaded_and_Validated' %}
+      <p class="govuk-body">
+        <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">Loaded_and_Validated</strong>
+        <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">4 errors</strong>
+        <strong class="govuk-tag govuk-tag--grey status-tag govuk-tag--wide">10 queries</strong>
+      </p>
+      <p class="govuk-body">
+        Your data has been uploaded to COLLECT and automatically checked. You need to resolve any errors or
+        queries then submit your return.
+      </p>
+      {% else %}
+      <strong class="govuk-tag govuk-tag--grey status-tag govuk-!-margin-bottom-2 govuk-tag--wide">
+        No_Data
+      </strong>
+      <p class="govuk-body">Nothing has been uploaded to COLLECT yet. You need to upload your data.</p>
+      {% endif %} {% endif %}
+      <p class="govuk-body">Statuses are updated overnight. You will be emailed when the status changes.</p>
+      {% endif %}
+      <details class="govuk-details">
+        <summary class="govuk-details__summary">
+          <span class="govuk-details__summary-text">What each status means</span>
+        </summary>
+        <div class="govuk-details__text">
+          <ul class="govuk-list govuk-list--bullet govuk-list--spaced">
+            <li>
+              <strong>No_Data</strong>: Nothing has been uploaded to COLLECT yet. You need to upload your
+              data.
+            </li>
+            <li>
+              <strong>Loaded_and_Validated</strong>: Your data has been uploaded to COLLECT and automatically
+              checked. You need to resolve any errors or queries then submit your return.
+            </li>
+            <li>
+              <strong>Submitted</strong>: You have submitted your data. Your local authority or DfE will now
+              check it.
+            </li>
+            <li>
+              <strong>Amended_by_source</strong>: Your data has been changed since you submitted it. You need
+              to submit it again.
+            </li>
+            <li>
+              <strong>Amended_by_agent</strong>: Your local authority has made changes to your data. Contact
+              your local authority if you want to know what they changed.
+            </li>
+            <li>
+              <strong>Amended_by_collector</strong>: DfE has changed or rechecked your data. Check COLLECT for
+              any notes, errors or queries you need to resolve.
+            </li>
+            <li>
+              <strong>Approved</strong>: Your data has been approved and is waiting for DfE to authorise it.
+              DfE will contact you if you need to do anything else.
+            </li>
+            <li>
+              <strong>Authorised</strong>: DfE has accepted your data. You do not need to do anything else
+              unless DfE contacts you.
+            </li>
+          </ul>
+        </div>
+      </details>
+    </section>
+    <section id="important-dates" aria-labelledby="important-dates-heading">
+      <h2 id="important-dates-heading" class="govuk-heading-m">Important dates</h2>
+      <dl class="govuk-summary-list important-dates">
+        <div class="govuk-summary-list__row app-govuk-summary-list__two-column">
+          <dt class="govuk-summary-list__key">Census day</dt>
+          <dd class="govuk-summary-list__value">{{ "2027-01-27" | govukDate }}</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Return due</dt>
+          <dd class="govuk-summary-list__value">{{ "2027-02-10" | govukDate }}</dd>
+        </div>
+      </dl>
+    </section>
+    <section id="overview" aria-labelledby="overview-heading">
+      <h2 id="overview-heading" class="govuk-heading-m">Overview</h2>
+      <p class="govuk-body">
+        The school census collects pupil and school data from state-funded schools three times a year. The
+        data is exported from each school’s management information system (MIS) and submitted to the
+        Department for Education through an online tool called COLLECT.
+      </p>
+      <div class="govuk-inset-text govuk-!-margin-top-0">
+        <h3 class="govuk-heading-s govuk-!-margin-bottom-2">What's changed</h3>
+        There are some changes to the school census for the 2026 to 2027 academic year, including new data
+        items and updates to existing ones.
+        <a
+          href="https://www.gov.uk/guidance/complete-the-school-census/changes-for-2026-to-2027"
+          class="govuk-link govuk-link--no-visited-state"
+          rel="noreferrer noopener"
+          target="_blank"
+          >See the changes to the school census for 2026 to 2027 (opens in a new tab)</a
+        >.
+      </div>
+    </section>
+    {% if data['userType'] == 'multiAcademyTrust' %}
+    <section id="trust-overview" aria-labelledby="trust-heading">
+      {% if data['overView'] == 'true' %} {% if data['trustSchools'] == 'none' %} {% include
+      "./includes/schools-overview-inset.html" %} {% else %}
+      <table class="govuk-table" aria-labelledby="plannerTable" data-module="moj-sortable-table">
+        {% include "./includes/schools-overview-table.html" %}
+      </table>
+      {% endif %} {% endif %}
+    </section>
+    {% endif %}
+    <section id="guidance" aria-labelledby="guidance-heading">
+      {% if data['guidanceVersion'] == 'B' %} {% include "./includes/guidance-version-b.html" %} {% else %} {%
+      include "./includes/guidance-version-a.html" %} {% endif %}
+    </section>
+    <section id="get-help" aria-labelledby="get-help-heading">
+      {% include "./../includes/help-from-service.html" %}
+    </section>
+    <details class="govuk-details">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">Change prototype settings</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">
+          Status type:
+          <a href="?censusStatus=No Data" class="govuk-link">No_Data</a> |
+          <a href="?censusStatus=Loaded_and_Validated" class="govuk-link">Loaded_and_Validated</a> |
+          <a href="?censusStatus=Submitted" class="govuk-link">Submitted</a> |
+          <a href="?censusStatus=Approved" class="govuk-link">Approved</a> |
+          <a href="?censusStatus=Authorised" class="govuk-link">Authorised</a>
+        </p>
+        <p class="govuk-body">
+          User type:
+          <a
+            href="?userType=singleSchool&amp;organisation=Lynsted and Norton Primary School"
+            class="govuk-link"
+            >Single school</a
+          >
+          |
+          <a
+            href="?userType=multiAcademyTrust&amp;organisation=Our Community Multi Academy Trust"
+            class="govuk-link"
+            >Trust</a
+          >
+          |
+          <a href="?userType=localAuthority" class="govuk-link">Local authority</a>
+        </p>
+        <p class="govuk-body">
+          Show overview:
+          <a
+            href="?overView=true&amp;userType=multiAcademyTrust&amp;organisation=Our%20Community%20Multi%20Academy%20Trust&amp;trustSchools=some"
+            class="govuk-link"
+            >True (table)</a
+          >
+          |
+          <a
+            href="?overView=true&amp;userType=multiAcademyTrust&amp;organisation=Our%20Community%20Multi%20Academy%20Trust&amp;trustSchools=none"
+            >True (no schools)</a
+          >
+          |
+          <a
+            href="?overView=false&amp;organisation=Lynsted%20and%20Norton%20Primary%20School"
+            class="govuk-link"
+            >False</a
+          >
+        </p>
+        <p class="govuk-body">
+          Guidance type:
+          <a href="?guidanceVersion=A" class="govuk-link">Step by Step</a> |
+          <a href="?guidanceVersion=B" class="govuk-link">Signposted</a>
+        </p>
+        <p class="govuk-body">
+          Open or closed:
+          <a href="../compliance-closed/census-details?censusStatus=Approved" class="govuk-link">Closed</a> |
+          <a href="../compliance/census-details?censusStatus=No Data" class="govuk-link">Open</a>
+        </p>
+      </div>
+    </details>
+  </div>
+</div>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const nav = document.querySelector('.dfe-vertical-nav')
+
+    if (!nav) return
+
+    const navItems = nav.querySelectorAll('.dfe-vertical-nav__section-item')
+
+    nav.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', function () {
+        // Remove current state from all navigation items
+        navItems.forEach((item) => {
+          item.classList.remove('dfe-vertical-nav__section-item--current')
+        })
+
+        // Add current state to the clicked navigation item
+        this.closest('.dfe-vertical-nav__section-item').classList.add(
+          'dfe-vertical-nav__section-item--current',
+        )
+      })
+    })
+  })
+</script>
+<style>
+  /*sticky nav */
+  .govuk-grid-row {
+    overflow: visible;
+  }
+
+  .govuk-grid-column-one-quarter.vertical-nav {
+    position: sticky;
+    top: 20px;
+    align-self: flex-start;
+    height: fit-content;
+  }
+
+  .dfe-vertical-nav {
+    position: static;
+  }
+
+  section[id] {
+    scroll-margin-top: 30px;
+  }
+  /*vertical nav*/
+  .dfe-vertical-nav {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.14286;
+    padding-left: 15px;
+    margin-left: -15px;
+  }
+
+  .dfe-vertical-nav__section {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  .dfe-vertical-nav__section-item {
+    border-left: 4px solid #fff;
+    font-size: 1rem;
+    line-height: 1.25;
+  }
+
+  .dfe-vertical-nav__section-item:hover {
+    border-left: 4px solid #1f70b9;
+  }
+
+  .dfe-vertical-nav__section-item--current {
+    border-left: 4px solid #1f70b9;
+    font-weight: 700;
+    background: #ffffff;
+  }
+
+  .dfe-vertical-nav__link {
+    display: block;
+    padding: 7px 30px 8px 10px;
+    text-decoration: none;
+    margin-bottom: 5px;
+    color: #003a69;
+  }
+
+  .dfe-vertical-nav__link:hover,
+  .dfe-vertical-nav__link:active {
+    color: #1d70b8;
+    border-left-color: #1f70b9;
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  .dfe-vertical-nav__link:focus {
+    background: #fd0;
+    color: #0b0c0c;
+    text-decoration: none;
+    box-shadow: none;
+    outline: 0;
+  }
+</style>
+{% endblock %} {% block footer %} {% include "./../includes/footer.html" %} {% endblock %}
