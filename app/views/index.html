@@ -1,7 +1,33 @@
 {% extends "layouts/main.html" %} {% set pageName="Index" %} {% block content %}
 <h1 class="govuk-heading-xl">{{ serviceName }}</h1>
-<h2 class="govuk-tabs__title">Pick a team</h2>
-<p class="govuk-body"><a href="orange/index" class="govuk-link">Orange team</a></p>
-<p class="govuk-body"><a href="#" class="govuk-link">Blue team</a></p>
-<p class="govuk-body"><a href="#" class="govuk-link">Explore team</a></p>
+<h2 class="govuk-heading-m">Pick a squad</h2>
+<p class="govuk-body">Picking a squad will allow you to view different prototypes for School Account.</p>
+<div class="dfe-grid-container start-now-cards">
+  <div class="dfe-card">
+    <div class="dfe-card-container">
+      <h3 class="govuk-heading-m">
+        <a href="orange/index" class="govuk-link govuk-link--no-visited-state dfe-card-link--header"
+          >Orange squad</a
+        >
+      </h3>
+      <p>Includes user research and dev ready prototypes. Also includes older designs from Alpha.</p>
+    </div>
+  </div>
+  <div class="dfe-card">
+    <div class="dfe-card-container">
+      <h3 class="govuk-heading-m">
+        <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Blue squad</a>
+      </h3>
+      <p>Includes prototypes for user research.</p>
+    </div>
+  </div>
+  <div class="dfe-card">
+    <div class="dfe-card-container">
+      <h3 class="govuk-heading-m">
+        <a href="#" class="govuk-link govuk-link--no-visited-state dfe-card-link--header">Explore squad</a>
+      </h3>
+      <p>Includes prototypes for user research</p>
+    </div>
+  </div>
+</div>
 {% endblock %}
