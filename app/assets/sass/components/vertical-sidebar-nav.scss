@@ -1,0 +1,64 @@
+.govuk-grid-column-one-quarter.vertical-nav {
+  position: sticky;
+  top: govuk-spacing(4);
+  align-self: flex-start;
+  height: fit-content;
+  .dfe-vertical-nav {
+    position: static;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.14286;
+    padding-left: govuk-spacing(3);
+    margin-left: govuk-spacing(-3);
+    &__section {
+      margin: 0 0 govuk-spacing(4);
+      padding: 0;
+      list-style-type: none;
+    }
+    &__section-item {
+      border-left: 4px solid #cecece;
+      font-size: 1rem;
+      line-height: 1.25;
+      &:hover {
+        border-left-color: govuk-colour('blue');
+      }
+      &--current {
+        border-left-color: govuk-colour('blue');
+        background: #f4f8fb;
+        font-weight: 700;
+      }
+    }
+    &__link {
+      display: block;
+      padding: 7px govuk-spacing(6) 8px govuk-spacing(2);
+      text-decoration: none;
+      margin-bottom: 7px;
+      color: govuk-colour('blue');
+      &:hover,
+      &:active {
+        color: govuk-colour('blue');
+        border-left-color: govuk-colour('blue');
+        text-decoration: none;
+        box-shadow: none;
+      }
+      &:focus {
+        background: govuk-colour('yellow');
+        color: govuk-colour('black');
+        text-decoration: none;
+        box-shadow: none;
+        outline: 0;
+      }
+    }
+  }
+}
+section[id] {
+  scroll-margin-top: govuk-spacing(6);
+}
+@media (max-width: 40rem) {
+  .govuk-grid-column-one-quarter.vertical-nav {
+    position: relative;
+    top: 0;
+  }
+}
