@@ -17,11 +17,6 @@ block beforeContent %} {% endblock %} {% block content %}
             Overview
           </a>
         </li>
-        <li class="dfe-vertical-nav__section-item">
-          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#important-dates">
-            Important dates
-          </a>
-        </li>
         {% if data['userType'] == 'multiAcademyTrust' %}
         <li class="dfe-vertical-nav__section-item">
           <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#trust-overview">
@@ -35,6 +30,11 @@ block beforeContent %} {% endblock %} {% block content %}
             href="#status-information"
           >
             Status information
+          </a>
+        </li>
+        <li class="dfe-vertical-nav__section-item">
+          <a class="dfe-vertical-nav__link govuk-link govuk-link--no-visited-state" href="#important-dates">
+            Important dates
           </a>
         </li>
         <li class="dfe-vertical-nav__section-item">
@@ -54,9 +54,6 @@ block beforeContent %} {% endblock %} {% block content %}
     <section id="activity-header" aria-labelledby="activity-heading">
       <span class="govuk-caption-xl">Complete your census return</span>
       <h1 class="govuk-heading-l census-title">Spring school census 2027</h1>
-      {% if data['userType'] != 'multiAcademyTrust' %}
-      <button type="submit" class="govuk-button" data-module="govuk-button">Go to COLLECT</button>
-      {% endif %}
     </section>
     <section id="overview" aria-labelledby="overview-heading">
       <h2 id="overview-heading" class="govuk-heading-m">Overview</h2>
@@ -76,23 +73,6 @@ block beforeContent %} {% endblock %} {% block content %}
           target="_blank"
           >See the changes to the school census for 2026 to 2027 (opens in a new tab)</a
         >.
-      </div>
-    </section>
-    <section id="important-dates" aria-labelledby="important-dates-heading">
-      <h2 id="important-dates-heading" class="govuk-heading-m">Important dates</h2>
-      <div class="govuk-summary-card">
-        <div class="govuk-summary-card__content">
-          <dl class="govuk-summary-list">
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">Census day</dt>
-              <dd class="govuk-summary-list__value">{{ "2027-01-27" | govukDate }}</dd>
-            </div>
-            <div class="govuk-summary-list__row">
-              <dt class="govuk-summary-list__key">Return due</dt>
-              <dd class="govuk-summary-list__value">{{ "2027-02-10" | govukDate }}</dd>
-            </div>
-          </dl>
-        </div>
       </div>
     </section>
     <section id="trust-overview" aria-labelledby="trust-heading">
@@ -384,6 +364,30 @@ block beforeContent %} {% endblock %} {% block content %}
           </dl>
         </div>
       </details>
+    </section>
+    <section id="go-to-service-button" aria-labelledby="go-to-service">
+      {% if data['userType'] != 'multiAcademyTrust' %}
+      <button type="submit" class="govuk-button" id="go-to-service" data-module="govuk-button">
+        Go to COLLECT
+      </button>
+      {% endif %}
+    </section>
+    <section id="important-dates" aria-labelledby="important-dates-heading">
+      <h2 id="important-dates-heading" class="govuk-heading-m">Important dates</h2>
+      <div class="govuk-summary-card">
+        <div class="govuk-summary-card__content">
+          <dl class="govuk-summary-list">
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Census day</dt>
+              <dd class="govuk-summary-list__value">{{ "2027-01-27" | govukDate }}</dd>
+            </div>
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">Return due</dt>
+              <dd class="govuk-summary-list__value">{{ "2027-02-10" | govukDate }}</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
     </section>
     <section id="guidance" aria-labelledby="guidance-heading">
       {% if data['guidanceVersion'] == 'B' %} {% include "./includes/guidance-version-b.html" %} {% else %} {%
