@@ -95,7 +95,8 @@
 .dfe-card:not(.dfe-card--no-hover):focus-within p,
 .dfe-card:not(.dfe-card--no-hover):hover .govuk-heading-m,
 .dfe-card:not(.dfe-card--no-hover):hover a,
-.dfe-card:not(.dfe-card--no-hover):hover p {
+.dfe-card:not(.dfe-card--no-hover):hover p,
+.dfe-card:not(.dfe-card--no-hover):hover li {
   color: govuk-colour('white');
 }
 
