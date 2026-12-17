@@ -494,6 +494,13 @@ block beforeContent %} {% endblock %} {% block content %}
   section[id] {
     scroll-margin-top: 30px;
   }
+
+  @media (max-width: 640px) {
+    .govuk-grid-column-one-quarter.vertical-nav {
+      position: relative;
+      top: 0;
+    }
+  }
   /*vertical nav*/
   .dfe-vertical-nav {
     -webkit-font-smoothing: antialiased;
