@@ -19,6 +19,9 @@
         <li class="moj-sub-navigation__item">
           <a class="moj-sub-navigation__link" href="#past">Past activities</a>
         </li>
+        <li class="moj-sub-navigation__item">
+          <a class="moj-sub-navigation__link" href="#opportunities">Opportunities</a>
+        </li>
       </ul>
     </nav>
     <section class="govuk-!-margin-bottom-8" id="upcoming">
@@ -294,22 +297,90 @@
         </div>
       </div> -->
     </section>
+    <section class="govuk-!-margin-bottom-8" id="opportunities" hidden>
+      <h2 class="govuk-heading-m">Opportunities</h2>
+      <p class="govuk-body">Opportunities intro paragraph.</p>
+      <div class="govuk-grid-row govuk-grid-row--equal-height now-next" style="margin: 0">
+        <div class="govuk-grid-column-one-half govuk-grid-column-group">
+          <div class="govuk-grid-column-group-header govuk-grid-column-group-header--blue">
+            <h3 class="govuk-heading-s">Find opportunities that are available to you</h3>
+          </div>
+          <div class="govuk-grid-row govuk-grid-row--flex-container">
+            <div class="govuk-grid-column-group-content">
+              <div class="dfe-grid-container now-next">
+                <div class="dfe-card dfe-card--white-background dfe-card--small">
+                  <div class="dfe-card-container govuk-!-margin-bottom-0">
+                    <div class="govuk-grid-row">
+                      <div
+                        class="{% if data['userType'] == 'singleSchool' %}govuk-grid-column-two-thirds{% else %}govuk-grid-column-full{% endif %}"
+                      >
+                        <h4 class="govuk-heading-s govuk-!-margin-bottom-3">
+                          <a class="govuk-link govuk-link--no-visited-state" href="#"> Opportunity name </a>
+                        </h4>
+                        <p class="govuk-body-s govuk-!-margin-bottom-3">Opportunity overview paragraph</p>
+                        <p class="govuk-body-s govuk-!-margin-bottom-0">
+                          Apply by (if needed): {{ "2027-04-04" | govukDate }}
+                        </p>
+                      </div>
+                      {% if data['userType'] == 'singleSchool' %}
+                      <div class="govuk-grid-column-one-third">
+                        <strong class="govuk-tag govuk-tag--blue">Apply</strong>
+                      </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="dfe-grid-container now-next">
+                <div class="dfe-card dfe-card--white-background dfe-card--small">
+                  <div class="dfe-card-container govuk-!-margin-bottom-0">
+                    <div class="govuk-grid-row">
+                      <div
+                        class="{% if data['userType'] == 'singleSchool' %}govuk-grid-column-two-thirds{% else %}govuk-grid-column-full{% endif %}"
+                      >
+                        <h4 class="govuk-heading-s govuk-!-margin-bottom-3">
+                          <a class="govuk-link govuk-link--no-visited-state" href="#"> Opportunity name </a>
+                        </h4>
+                        <p class="govuk-body-s govuk-!-margin-bottom-3">Opportunity overview paragraph</p>
+                        <p class="govuk-body-s govuk-!-margin-bottom-0">
+                          Apply by (if needed): {{ "2027-04-04" | govukDate }}
+                        </p>
+                      </div>
+                      {% if data['userType'] == 'singleSchool' %}
+                      <div class="govuk-grid-column-one-third">
+                        <strong class="govuk-tag govuk-tag--green">Eligible</strong>
+                      </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 </div>
+
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const tabs = document.querySelectorAll('.moj-sub-navigation__link')
     const upcoming = document.getElementById('upcoming')
     const past = document.getElementById('past')
+    const opportunities = document.getElementById('opportunities')
     function showTab(tab) {
       upcoming.hidden = true
       past.hidden = true
+      opportunities.hidden = true
       tabs.forEach(function (link) {
         link.removeAttribute('aria-current')
       })
-      if (tab === 'past') {
-        past.hidden = false
-        tabs[1].setAttribute('aria-current', 'page')
+      const panel = document.getElementById(tab)
+      const link = document.querySelector('.moj-sub-navigation__link[href="#' + tab + '"]')
+      if (panel && link) {
+        panel.hidden = false
+        link.setAttribute('aria-current', 'page')
       } else {
         upcoming.hidden = false
         tabs[0].setAttribute('aria-current', 'page')
@@ -323,7 +394,12 @@
         showTab(tab)
       })
     })
-    showTab(window.location.hash === '#past' ? 'past' : 'upcoming')
+    const initialTab = ['upcoming', 'past', 'opportunities'].includes(window.location.hash.replace('#', ''))
+      ? window.location.hash.replace('#', '')
+      : 'upcoming'
+
+    showTab(initialTab)
   })
 </script>
+
 {% endblock %} {% block footer %} {% include "./includes/footer.html" %} {% endblock %}
