@@ -146,7 +146,23 @@ block beforeContent %}
     </div>
     {% if data['overView'] == 'true' %} {% if data['userType'] == 'multiAcademyTrust' and data['trustSchools']
     == 'none' %} {% include "./includes/schools-overview-inset.html" %} {% else %}
-    <table class="govuk-table" aria-labelledby="plannerTable" data-module="moj-sortable-table">
+    <div class="govuk-form-group school-mobile-sort">
+      <label class="govuk-label" for="school-sort">Sort schools in your trust by</label>
+      <select class="govuk-select" id="school-sort">
+        <option value="" selected disabled>Select an option</option>
+        <option value="name">Name</option>
+        <option value="status">Status</option>
+        <option value="lastChanged">Last changed</option>
+        <option value="errors">Errors</option>
+        <option value="queries">Queries</option>
+      </select>
+      <p class="govuk-visually-hidden" id="school-sort-status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+    <table
+      class="govuk-table trust-schools-table"
+      aria-labelledby="plannerTable"
+      data-module="moj-sortable-table"
+    >
       {% if data['userType'] == 'localAuthority' %} {% include
       "./includes/local-authority-census-schools.html" %} {% else %} {% include
       "./includes/schools-overview-table.html" %} {% endif %}
@@ -213,5 +229,32 @@ block beforeContent %}
     {% endif %} {% include "./../includes/help-from-service.html" %}
   </div>
 </div>
-
+<script>
+  document.documentElement.classList.add('js-enabled')
+  document.addEventListener('DOMContentLoaded', () => {
+    const sortSelect = document.getElementById('school-sort')
+    const table = document.querySelector('.trust-schools-table')
+    const status = document.getElementById('school-sort-status')
+    const columns = { name: 0, status: 1, lastChanged: 2, errors: 3, queries: 4 }
+    if (!sortSelect || !table) return
+    sortSelect.addEventListener('change', () => {
+      const tbody = table.querySelector('tbody')
+      const column = columns[sortSelect.value]
+      const rows = [...tbody.querySelectorAll('tr')]
+      rows.sort((a, b) => {
+        const aCell = a.cells[column]
+        const bCell = b.cells[column]
+        if (sortSelect.value === 'lastChanged') return aCell.dataset.sortValue - bCell.dataset.sortValue
+        const aValue = aCell.textContent.trim()
+        const bValue = bCell.textContent.trim()
+        return ['errors', 'queries'].includes(sortSelect.value)
+          ? Number(bValue) - Number(aValue)
+          : aValue.localeCompare(bValue)
+      })
+      rows.forEach((row) => tbody.appendChild(row))
+      if (status)
+        status.textContent = `Schools sorted by ${sortSelect.options[sortSelect.selectedIndex].text}.`
+    })
+  })
+</script>
 {% endblock %} {% block footer %} {% include "./../includes/footer.html" %} {% endblock %}

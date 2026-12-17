@@ -95,16 +95,32 @@ block beforeContent %} {% endblock %} {% block content %}
         </div>
       </div>
     </section>
-    {% if data['userType'] == 'multiAcademyTrust' %}
     <section id="trust-overview" aria-labelledby="trust-heading">
-      {% if data['overView'] == 'true' %} {% if data['trustSchools'] == 'none' %} {% include
-      "./includes/schools-overview-inset.html" %} {% else %}
-      <table class="govuk-table" aria-labelledby="plannerTable" data-module="moj-sortable-table">
-        {% include "./includes/schools-overview-table.html" %}
+      {% if data['overView'] == 'true' %} {% if data['userType'] == 'multiAcademyTrust' and
+      data['trustSchools'] == 'none' %} {% include "./includes/schools-overview-inset.html" %} {% else %}
+      <div class="govuk-form-group school-mobile-sort">
+        <label class="govuk-label" for="school-sort">Sort schools in your trust by</label>
+        <select class="govuk-select" id="school-sort">
+          <option value="" selected disabled>Select an option</option>
+          <option value="name">Name</option>
+          <option value="status">Status</option>
+          <option value="lastChanged">Last changed</option>
+          <option value="errors">Errors</option>
+          <option value="queries">Queries</option>
+        </select>
+        <p class="govuk-visually-hidden" id="school-sort-status" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <table
+        class="govuk-table trust-schools-table"
+        aria-labelledby="plannerTable"
+        data-module="moj-sortable-table"
+      >
+        {% if data['userType'] == 'localAuthority' %} {% include
+        "./includes/local-authority-census-schools.html" %} {% else %} {% include
+        "./includes/schools-overview-table.html" %} {% endif %}
       </table>
       {% endif %} {% endif %}
     </section>
-    {% endif %}
     <section id="status-information" aria-labelledby="current-status-heading">
       <h2 class="govuk-heading-m" id="current-status-heading">Status information</h2>
 
