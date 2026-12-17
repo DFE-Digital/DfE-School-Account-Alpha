@@ -1,0 +1,29 @@
+{% extends "layouts/main.html" %} {% set pageName="Index" %} {% block content %}
+<a href="../index.html" class="govuk-back-link">Back</a>
+<span class="govuk-caption-xl">Blue squad</span>
+<h1 class="govuk-heading-xl govuk-!-margin-bottom-4">{{ serviceName }}</h1>
+<h2 class="govuk-heading-m govuk-!-margin-bottom-6">End to end experience and DfE Sign In integration</h2>
+<h3 class="govuk-heading-m">Figma prototypes</h3>
+<ul class="govuk-list govuk-list--bullet">
+  <li>
+    <a
+      href="https://www.figma.com/design/KLlpw6xgIVOvLu9JjurnLF/SA-DSI-experience---Prototype-2--December-January-testing-?node-id=0-1&t=ozVQQtKsK5RWthBQ-1"
+      >Prototype 2</a
+    >
+    <p class="govuk-body">
+      Testing, a deep integration with DfE Sign in, improved grouping, relvenant tasks per oragnisation, used
+      services list, search, DfE updates panel.
+    </p>
+  </li>
+  <li>
+    <a
+      href="https://www.figma.com/design/OlkSWkKLpQUAaR0sVOjdYh/SA-DSI-experience-prototype-1?node-id=0-1&t=GUwapZ9gCuR2nH1T-1"
+      >Prototype 1</a
+    >
+    <p class="govuk-body">
+      Testing, a signed out experience, grouping of DfE services, improved request acess journey, interstitial
+      pages and a joined up experience.
+    </p>
+  </li>
+</ul>
+{% endblock %}
