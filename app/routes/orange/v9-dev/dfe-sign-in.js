@@ -1,85 +1,85 @@
 module.exports = function (router) {
   var version = 'v9-dev'
 
-  router.get('/' + version + '/emails/service-invite', function (req, res) {
-    res.render(version + '/emails/service-invite', {})
+  router.get('/orange/' + version + '/emails/service-invite', function (req, res) {
+    res.render('/orange/' + version + '/emails/service-invite', {})
   })
 
-  router.post('/' + version + '/emails/service-invite', function (req, res) {
-    res.redirect('/' + version + '/start')
+  router.post('/orange/' + version + '/emails/service-invite', function (req, res) {
+    res.redirect('/orange/' + version + '/start')
   })
 
-  router.get('/' + version + '/start', function (req, res) {
-    res.render(version + '/start', {})
+  router.get('/orange/' + version + '/start', function (req, res) {
+    res.render('/orange/' + version + '/start', {})
   })
 
-  router.post('/' + version + '/start', function (req, res) {
-    res.redirect('/' + version + '/sign-in')
+  router.post('/orange/' + version + '/start', function (req, res) {
+    res.redirect('/orange/' + version + '/sign-in')
   })
 
-  router.get('/' + version + '/emails/update-email', function (req, res) {
-    res.render(version + '/emails/update-email', {})
+  router.get('/orange/' + version + '/emails/update-email', function (req, res) {
+    res.render('/orange/' + version + '/emails/update-email', {})
   })
 
-  router.get('/' + version + '/sign-in', function (req, res) {
-    res.render(version + '/sign-in', {})
+  router.get('/orange/' + version + '/sign-in', function (req, res) {
+    res.render('/orange/' + version + '/sign-in', {})
   })
 
-  router.post('/' + version + '/sign-in', function (req, res) {
-    res.redirect('/' + version + '/password')
+  router.post('/orange/' + version + '/sign-in', function (req, res) {
+    res.redirect('/orange/' + version + '/password')
   })
 
-  router.get('/' + version + '/password', function (req, res) {
-    res.render(version + '/password', {})
+  router.get('/orange/' + version + '/password', function (req, res) {
+    res.render('/orange/' + version + '/password', {})
   })
 
-  router.post('/' + version + '/password', function (req, res) {
-    res.redirect('/' + version + '/verify')
+  router.post('/orange/' + version + '/password', function (req, res) {
+    res.redirect('/orange/' + version + '/verify')
   })
 
-  router.get('/' + version + '/verify', function (req, res) {
-    res.render(version + '/verify', {})
+  router.get('/orange/' + version + '/verify', function (req, res) {
+    res.render('/orange/' + version + '/verify', {})
   })
 
-  router.post('/' + version + '/verify', function (req, res) {
-    res.redirect('/' + version + '/mfa')
+  router.post('/orange/' + version + '/verify', function (req, res) {
+    res.redirect('/orange/' + version + '/mfa')
   })
 
-  router.get('/' + version + '/mfa', function (req, res) {
-    res.render(version + '/mfa', {})
+  router.get('/orange/' + version + '/mfa', function (req, res) {
+    res.render('/orange/' + version + '/mfa', {})
   })
 
-  router.post('/' + version + '/mfa', function (req, res) {
+  router.post('/orange/' + version + '/mfa', function (req, res) {
     if (req.session.data['userType'] == 'multiAcademyTrust') {
-      res.redirect('/' + version + '/select-an-organisation')
+      res.redirect('/orange/' + version + '/select-an-organisation')
     } else if (
       req.session.data['userType'] == 'singleSchool' ||
       req.session.data['userType'] == 'localAuthority'
     ) {
-      res.redirect('/' + version + '/compliance/census-details')
+      res.redirect('/orange/' + version + '/compliance/census-details')
     } else if (req.session.data['aBTesting'] == 'thinLine') {
-      res.redirect('/' + version + '/compliance/census-details')
+      res.redirect('/orange/' + version + '/compliance/census-details')
     } else if (req.session.data['aBTesting'] == 'combined') {
-      res.redirect('/' + version + '/single-combined-home')
+      res.redirect('/orange/' + version + '/single-combined-home')
     } else if (req.session.data['aBTesting'] == 'priority') {
-      res.redirect('/' + version + '/single-priority-home')
+      res.redirect('/orange/' + version + '/single-priority-home')
     } else if (req.session.data['aBTesting'] == 'nowNextLater') {
-      res.redirect('/' + version + '/single-now-next-later-home')
+      res.redirect('/orange/' + version + '/single-now-next-later-home')
     } else if (req.session.data['aBTesting'] == 'roleLed') {
-      res.redirect('/' + version + '/single-role-led-home')
+      res.redirect('/orange/' + version + '/single-role-led-home')
     } else {
-      res.redirect('/' + version + '/single-school')
+      res.redirect('/orange/' + version + '/single-school')
     }
   })
 
-  router.get('/' + version + '/select-an-organisation', function (req, res) {
-    res.render(version + '/select-an-organisation', {})
+  router.get('/orange/' + version + '/select-an-organisation', function (req, res) {
+    res.render('/orange/' + version + '/select-an-organisation', {})
   })
 
-  router.post('/' + version + '/select-an-organisation', function (req, res) {
+  router.post('/orange/' + version + '/select-an-organisation', function (req, res) {
     if (req.session.data['organisation'] == 'Our Community Multi Academy Trust') {
       req.session.data['overView'] = 'true'
     }
-    res.redirect('/' + version + '/compliance/census-details')
+    res.redirect('/orange/' + version + '/compliance/census-details')
   })
 }

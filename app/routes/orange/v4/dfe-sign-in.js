@@ -1,33 +1,31 @@
 module.exports = function (router) {
+  var version = 'v4'
 
-  var version = "v4";
-
-  router.get('/' + version + '/sign-in', function (req, res) {
-    res.render(version + '/sign-in', {})
+  router.get('/orange/' + version + '/sign-in', function (req, res) {
+    res.render('/orange/' + version + '/sign-in', {})
   })
 
-  router.post('/' + version + '/sign-in', function (req, res) {
-    res.redirect('/' + version + '/password')
+  router.post('/orange/' + version + '/sign-in', function (req, res) {
+    res.redirect('/orange/' + version + '/password')
   })
 
-  router.get('/' + version + '/password', function (req, res) {
-    res.render(version + '/password', {})
+  router.get('/orange/' + version + '/password', function (req, res) {
+    res.render('/orange/' + version + '/password', {})
   })
 
-  router.post('/' + version + '/password', function (req, res) {
-    res.redirect('/' + version + '/mfa')
+  router.post('/orange/' + version + '/password', function (req, res) {
+    res.redirect('/orange/' + version + '/mfa')
   })
 
-  router.get('/' + version + '/mfa', function (req, res) {
-    res.render(version + '/mfa', {})
+  router.get('/orange/' + version + '/mfa', function (req, res) {
+    res.render('/orange/' + version + '/mfa', {})
   })
 
-  router.post('/' + version + '/mfa', function (req, res) {
+  router.post('/orange/' + version + '/mfa', function (req, res) {
     if (req.session.data['singleHome'] == 'priority') {
-      res.redirect('/' + version + '/single-priority-home')
+      res.redirect('/orange/' + version + '/single-priority-home')
     } else {
-      res.redirect('/' + version + '/single-combined-home')
+      res.redirect('/orange/' + version + '/single-combined-home')
     }
   })
-
 }

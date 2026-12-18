@@ -1,6 +1,5 @@
 module.exports = function (router) {
-  
-  var version = "v5"
+  var version = 'v5'
 
   function setLocalAuthority(req) {
     req.session.data['userType'] = 'localAuthority'
@@ -16,75 +15,74 @@ module.exports = function (router) {
     }
   }
 
-  router.get('/' + version + '/emails/local-authority-census-open', function (req, res) {
+  router.get('/orange/' + version + '/emails/local-authority-census-open', function (req, res) {
     setLocalAuthority(req)
-    res.render(version + '/emails/local-authority-census-open', {})
+    res.render('/orange/' + version + '/emails/local-authority-census-open', {})
   })
 
-  router.post('/' + version + '/emails/local-authority-census-open', function (req, res) {
+  router.post('/orange/' + version + '/emails/local-authority-census-open', function (req, res) {
     setLocalAuthority(req)
-    res.redirect('/' + version + '/sign-in')
+    res.redirect('/orange/' + version + '/sign-in')
   })
 
-  router.get('/' + version + '/emails/local-authority-census-action-required', function (req, res) {
+  router.get('/orange/' + version + '/emails/local-authority-census-action-required', function (req, res) {
     setLocalAuthority(req)
-    res.render(version + '/emails/local-authority-census-action-required', {})
+    res.render('/orange/' + version + '/emails/local-authority-census-action-required', {})
   })
 
-  router.post('/' + version + '/emails/local-authority-census-action-required', function (req, res) {
+  router.post('/orange/' + version + '/emails/local-authority-census-action-required', function (req, res) {
     setLocalAuthority(req)
     req.session.data['censusStatus'] = 'actionRequired'
-    res.redirect('/' + version + '/sign-in')
+    res.redirect('/orange/' + version + '/sign-in')
   })
 
-  router.get('/' + version + '/emails/update-email', function (req, res) {
+  router.get('/orange/' + version + '/emails/update-email', function (req, res) {
     setSingleHome(req)
-    res.render(version + '/emails/update-email', {})
+    res.render('/orange/' + version + '/emails/update-email', {})
   })
 
-  router.get('/' + version + '/sign-in', function (req, res) {
+  router.get('/orange/' + version + '/sign-in', function (req, res) {
     setSingleHome(req)
-    res.render(version + '/sign-in', {})
+    res.render('/orange/' + version + '/sign-in', {})
   })
 
-  router.post('/' + version + '/sign-in', function (req, res) {
-    res.redirect('/' + version + '/password')
+  router.post('/orange/' + version + '/sign-in', function (req, res) {
+    res.redirect('/orange/' + version + '/password')
   })
 
-  router.get('/' + version + '/password', function (req, res) {
-    res.render(version + '/password', {})
+  router.get('/orange/' + version + '/password', function (req, res) {
+    res.render('/orange/' + version + '/password', {})
   })
 
-  router.post('/' + version + '/password', function (req, res) {
-    res.redirect('/' + version + '/mfa')
+  router.post('/orange/' + version + '/password', function (req, res) {
+    res.redirect('/orange/' + version + '/mfa')
   })
 
-  router.get('/' + version + '/mfa', function (req, res) {
-    res.render(version + '/mfa', {})
+  router.get('/orange/' + version + '/mfa', function (req, res) {
+    res.render('/orange/' + version + '/mfa', {})
   })
 
-  router.post('/' + version + '/mfa', function (req, res) {
+  router.post('/orange/' + version + '/mfa', function (req, res) {
     if (req.session.data['userType'] == 'localAuthority') {
       delete req.session.data['singleHome']
-      res.redirect('/' + version + '/compliance/census-details')
+      res.redirect('/orange/' + version + '/compliance/census-details')
     } else if (req.session.data['singleHome'] == 'thinLine') {
       delete req.session.data['userType']
-      res.redirect('/' + version + '/compliance/census-details')
+      res.redirect('/orange/' + version + '/compliance/census-details')
     } else if (req.session.data['singleHome'] == 'combined') {
       delete req.session.data['userType']
-      res.redirect('/' + version + '/single-combined-home')
+      res.redirect('/orange/' + version + '/single-combined-home')
     } else if (req.session.data['singleHome'] == 'priority') {
       delete req.session.data['userType']
-      res.redirect('/' + version + '/single-priority-home')
+      res.redirect('/orange/' + version + '/single-priority-home')
     } else if (req.session.data['singleHome'] == 'nowNextLater') {
       delete req.session.data['userType']
-      res.redirect('/' + version + '/single-now-next-later-home')
+      res.redirect('/orange/' + version + '/single-now-next-later-home')
     } else if (req.session.data['singleHome'] == 'roleLed') {
       delete req.session.data['userType']
-      res.redirect('/' + version + '/single-role-led-home')
+      res.redirect('/orange/' + version + '/single-role-led-home')
     } else {
-      res.redirect('/' + version + '/single-school')
+      res.redirect('/orange/' + version + '/single-school')
     }
   })
-  
 }
